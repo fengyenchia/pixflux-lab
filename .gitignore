@@ -10,8 +10,8 @@
 !.yarn/releases
 !.yarn/versions
 
-# testing
-/coverage
+# local artifacts
+/output/
 
 # next.js
 /.next/

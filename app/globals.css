@@ -1,26 +1,115 @@
+@import url("https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* 固定使用淺色主題 */
+@custom-variant dark (&:where(:not(*)));
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: only light;
+
+  /* 基礎色 */
+  --background: #fdfbf6;
+  --foreground: #242424;
+  --card: #ffffff;
+  --primary: #b04d72;
+  --success: #166534;
+  --destructive: #b91c1c;
+
+  /* 實際使用的派生色 */
+  --muted: color-mix(in srgb, var(--background) 50%, var(--card));
+  --muted-foreground: color-mix(in srgb, var(--foreground) 65%, transparent);
+  --accent: color-mix(in srgb, var(--foreground) 4%, transparent);
+  --border: color-mix(in srgb, var(--foreground) 12%, transparent);
+  --checker-dark: color-mix(in srgb, var(--foreground) 6%, transparent);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--card);
+  --color-primary-hover: color-mix(
+    in srgb,
+    var(--primary) 88%,
+    var(--foreground)
+  );
+  --color-secondary: var(--muted);
+  --color-secondary-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: color-mix(in srgb, var(--foreground) 55%, transparent);
+  --color-ring: var(--primary);
+  --color-success: var(--success);
+
+  --font-sans: "Noto Sans TC", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  :where(
+    a[href],
+    button,
+    summary,
+    select,
+    label[for],
+    label:has(input[type="checkbox"], input[type="radio"]),
+    input[type="button"],
+    input[type="submit"],
+    input[type="reset"],
+    input[type="checkbox"],
+    input[type="radio"],
+    input[type="range"],
+    input[type="color"],
+    input[type="file"],
+    [role="button"],
+    [role="tab"],
+    [role="option"],
+    [role="menuitem"],
+    [role="checkbox"],
+    [role="radio"],
+    [role="switch"],
+    [role="slider"],
+    [role="combobox"]:not(input)
+  ):not(:disabled, [aria-disabled="true"], [data-disabled]) {
+    cursor: pointer;
+  }
+
+  input[type="file"]:not(:disabled, [aria-disabled="true"])::file-selector-button {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--primary) 10%, transparent);
+    color: var(--foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /* 最大內容寬 1360px，加上左右各 40px 留白 */
+  .page-container {
+    @apply mx-auto w-full max-w-[1440px] px-5 md:px-8 lg:px-10;
+  }
 }
