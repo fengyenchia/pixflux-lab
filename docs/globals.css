@@ -1,0 +1,130 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+/* 若 shadcn/ui 初始化有其他必要的 @import，請保留。 */
+
+:root {
+  color-scheme: light;
+
+  /* Color：米白為主、玫瑰粉為輔 */
+  --color-background: #f7f5ef;
+  --color-white: #ffffff;
+  --color-foreground: #292724;
+  --color-gray: #6c6861;
+  --color-muted: #eeece6;
+  --color-border: #dedad2;
+  --color-input: #948b80;
+  --color-surface-hover: #f1efe9;
+
+  --color-brand-primary: #b04d72;
+  --color-brand-primary-hover: #96395e;
+  --color-brand-secondary: #f4e4ea;
+
+  --color-success: #166534;
+  --color-warning: #92400e;
+  --color-destructive: #b91c1c;
+
+  /* Workspace：僅供編輯器預覽，不影響匯出作品的背景 */
+  --color-checker-dark: #e9e7e1;
+
+  /* Font：字級、字重及行高直接使用 Tailwind 原生類別 */
+  --font-family-base: "Noto Sans TC", sans-serif;
+
+  /* Layout：一般頁面與桌面編輯器 */
+  --layout-page-inset: 20px;
+  --layout-content-max: 1360px;
+  --layout-header-height: 56px;
+  --layout-editor-left-width: 216px;
+  --layout-editor-right-width: 304px;
+}
+
+@theme inline {
+  /* Tailwind 語意色彩 */
+  --color-background: var(--color-background);
+  --color-white: var(--color-white);
+  --color-foreground: var(--color-foreground);
+  --color-gray: var(--color-gray);
+  --color-surface: var(--color-white);
+  --color-surface-hover: var(--color-surface-hover);
+  --color-muted: var(--color-muted);
+  --color-border: var(--color-border);
+  --color-input: var(--color-input);
+  --color-brand-primary: var(--color-brand-primary);
+  --color-brand-primary-hover: var(--color-brand-primary-hover);
+  --color-brand-secondary: var(--color-brand-secondary);
+  --color-success: var(--color-success);
+  --color-warning: var(--color-warning);
+  --color-destructive: var(--color-destructive);
+  --color-workspace: var(--color-muted);
+  --color-checker-dark: var(--color-checker-dark);
+
+  /* shadcn/ui：共用上述色彩，不另外定義一套主題 */
+  --color-card: var(--color-white);
+  --color-card-foreground: var(--color-foreground);
+  --color-popover: var(--color-white);
+  --color-popover-foreground: var(--color-foreground);
+  --color-primary: var(--color-brand-primary);
+  --color-primary-foreground: var(--color-white);
+  --color-secondary: var(--color-muted);
+  --color-secondary-foreground: var(--color-foreground);
+  --color-muted-foreground: var(--color-gray);
+  --color-accent: var(--color-surface-hover);
+  --color-accent-foreground: var(--color-foreground);
+  --color-destructive-foreground: var(--color-white);
+  --color-ring: var(--color-brand-primary);
+
+  /* 中英文、數值、程式碼預覽統一使用 Noto Sans TC */
+  --font-sans: var(--font-family-base);
+  --font-mono: var(--font-family-base);
+
+  /* 固定間距：沿用 gap-xl、p-2xl 等命名 */
+  --spacing-xs: 4px;
+  --spacing-s: 8px;
+  --spacing-m: 12px;
+  --spacing-l: 16px;
+  --spacing-xl: 24px;
+  --spacing-2xl: 32px;
+  --spacing-3xl: 36px;
+  --spacing-4xl: 48px;
+  --spacing-5xl: 64px;
+  --spacing-6xl: 96px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --layout-page-inset: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --layout-page-inset: 40px;
+  }
+}
+
+@layer base {
+  body {
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-family-base);
+  }
+
+  ::selection {
+    background: var(--color-brand-secondary);
+    color: var(--color-foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-primary);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Landing Page / Docs 使用；Editor 使用全寬工作區 */
+  .page-container {
+    width: 100%;
+    max-width: calc(var(--layout-content-max) + 2 * var(--layout-page-inset));
+    margin-inline: auto;
+    padding-inline: var(--layout-page-inset);
+  }
+}
