@@ -82,7 +82,7 @@ flowchart LR
 | `/editor` | 圖片上傳、參數設定、即時預覽、匯出 |
 | `/docs` | 安裝、元件整合、參數與使用文件 |
 
-網站分享圖片使用 `app/opengraph-image.png`，替代文字由同名 `.alt.txt` 提供；根 Layout 的 `metadataBase` 設為 `https://pixflux-lab.vercel.app`，避免分享圖片產生本機網址。
+網站分享圖片使用 `app/opengraph-image.png`；根 Layout 的 `metadataBase` 設為 `https://pixflux-lab.vercel.app`，避免分享圖片產生本機網址。
 
 編輯器採三欄配置：左側圖片素材／Presets（預設樣式），中央粒子畫布／播放、暫停、重播、全螢幕預覽，右側粒子、動畫、互動與畫布設定。頂部提供使用文件與 Export Code。小於 1024 px 時，即時預覽以 240 px 高度固定於捲動區上方，保留播放工具列，隱藏預覽標題與效能列；素材／Presets 與效果設定在預覽下方透過「素材」「設定」按鈕切換。預覽隨 Header 的顯示狀態調整頂端位置。
 
@@ -565,7 +565,6 @@ pixflux-lab/
 │   ├── favicon.ico
 │   ├── globals.css
 │   ├── layout.tsx
-│   ├── opengraph-image.alt.txt
 │   ├── opengraph-image.png
 │   └── page.tsx
 ├── public/
